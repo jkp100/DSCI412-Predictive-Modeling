@@ -1,0 +1,101 @@
+---
+title: "Weekly Learnings"
+author: "Johnny Panasy"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## We will list two main concepts learned from each week and demonstrate our knowledge of Git and Github with this submission.
+
+### Week 1 - Intro to Predictive Modeling
+1. Having previously worked with Python, i learned how the R markdown function of R studio helped me combined code, statistical results, visualizations, and interpretations into a single document.
+
+2. I developed a better understanding of the bias variance trade-off and why continuously improving training performance can be misleading when the ultimate goal is to make predictions on unseen data.
+
+$$
+\text{Expected Test Error} = \text{Bias}^2 + \text{Variance}
++ \text{Irreducible Error}
+$$
+
+### Week 2 - Exploratory Data Analysis
+1. When exploring the Titanic data, i learned how comparing proportions instead of raw counts can provide a more meaningful interpretation when comparing groups of unequal sizes.
+
+2. I initially thought predicting missing ages using other variables was a good solution, but once i received Professor's feedback, i learned that this approach could introduce bias, redundancy and potential multicollinearity when those same variables are used in other subsequent models.
+
+### Week 3 - Linear Regression
+1. I found it interesting how adding 10 hp to a 2000 lbs vehicle could have different effect on gas mileage than adding 10 hp to a 4000 lbs vehicle. This was a clear definition of interaction terms and seeing how to analyze them statistically.
+
+$$
+MPG = \beta_0 + \beta_1HP + \beta_2WT +
+\beta_3(HP \times WT) + \epsilon
+$$
+
+2. I learned how to properly interpret R-squared. Just because the model explained 88.48% of the variation in gas mileage, did not mean our prediction were 88.48% accurate.
+
+$$
+R^2 = 1 - \frac{RSS}{TSS}
+$$
+
+### Week 4 - Logistic Regression
+1. Having an interest in the stock market, i was curios how well we could predict whether the market would go up or down. Using the historical 5 weeks of returns and trading volume, we achieved an accuracy of 56.11% in our prediction.
+
+$$
+P(Y=1|X) = \frac{1}{1+e^{-(\beta_0+\beta_1X_1+\cdots+\beta_pX_p)}}
+$$
+
+2.  One takeaway for me was that although the model had accuracy of 56.11%, I incorrectly predicted 430 out of the 484 downward
+weeks. Working in medical imaging, I can relate to how misleading overall accuracy can be without a deeper look at the confusion matrix.
+
+$$
+Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
+$$
+$$
+Accuracy = \frac{611}{1089} \times 100 = 56.11\%
+$$
+
+### Week 5 - Generalized Linear Models
+
+1. We learned in calculating the Poisson regression on the pedestrian data, we could use a log link function to model count
+data. One thing I considered during this assignment was how we account for actual temperature when predicting future pedestrian traffic since we would have to rely on weather forecasts.
+
+$$
+\log(\lambda) = \beta_0+\beta_1X_1+\cdots+\beta_pX_p
+$$
+
+
+
+2. I learned how Gamma regression can be used when dealing with continuous, positive, and right-skewed data. Medical expenses were a good example of this since a small percentage of people could have higher medical expenses than the majority, pulling the mean above the median.
+
+### Week 6 - Tree-Based Models
+
+1. One thing I remember from this week was selecting the regression tree with the lowest cross-validation deviance. I learned that I could have achieved similar results with only four terminal nodes while reducing the complexity of the model. This also brought me back to the bias-variance trade-off we learned in Week 1.
+
+2. I learned how random forests use bootstrap sampling and a random subset of predictors at each split to build multiple decision trees. Averaging the predictions of these trees helps reduce variance. I also found the variable importance plots useful in identifying which predictors contributed the most to the model.
+
+$$
+\hat{f}_{RF}(x) = \frac{1}{B}\sum_{b=1}^{B}T_b(x)
+$$
+
+### Week 7 - Unsupervised Learning and Clustering
+
+1. Having spent almost 20 years in marketing and business development, I was very familiar with customer segmentation. However, I found it interesting to learn the mathematics in how customers could be grouped using k-means clustering and Euclidean distance.
+
+$$
+d(x,c) = \sqrt{\sum_{j=1}^{p}(x_j-c_j)^2}
+$$
+
+2. I learned the importance of standardizing our data before performing k-means clustering. In our credit card assignment, a customer's credit limit could have a much greater influence on the distance calculations than purchasing frequency because of the difference in numerical scales.
+
+$$
+Z = \frac{x-\bar{x}}{s}
+$$
+
+### Week 8 - Delivering Results
+
+1. Throughout this course, I have used R Markdown to complete my assignments. I did not realize that by simply changing the YAML metadata, I could also create slide presentations using ioslides and customize their appearance using CSS. This was a whole new understanding of the capabilities of R that i originally did not know.
+
+2. Having already worked with GitLab and DVC in my current role, I highly appreciate the importance of version control and documentation. One thing this week reinforced for me was that documenting why a change was made can be just as important as important as documenting what was changed, especially when trying to reproduce results much later or defending an audit.  I believe this is really important in developing A.I.considering the responsibilities, ethics, accountability, and the transparency of the data.
